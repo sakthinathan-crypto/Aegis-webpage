@@ -9,12 +9,12 @@ import { Ambient } from "@/components/Ambient";
 import { SplashScreen } from "@/components/SplashScreen";
 import { BrandLogo } from "@/components/BrandLogo";
 
-const programs=[
+const programs: [string, string, string[]][]=[
   ["School Students", "A confident start to a technology-enabled future.", ["Career Guidance","AI Awareness","Coding & Workshops","Communication Skills"]],
   ["College Students", "A practical bridge between campus and your first opportunity.", ["Resume & Interview","GitHub & LinkedIn","Portfolio & Projects","AI Tools & Internships"]],
   ["Career Restart", "Focused support to return to the industry with conviction.", ["Upskilling","1:1 Mentorship","Portfolio Building","Industry-ready Training"]]
 ];
-const solutions=[["App Development","Beautiful, useful mobile experiences","large"],["Website Development","Fast digital foundations",""],["Cloud Management","Reliable infrastructure",""],["AI Automation","Smarter operations",""],["Digital Presence","Ads, social & design",""]];
+const solutions: [string, string, string][]=[["App Development","Beautiful, useful mobile experiences","large"],["Website Development","Fast digital foundations",""],["Cloud Management","Reliable infrastructure",""],["AI Automation","Smarter operations",""],["Digital Presence","Ads, social & design",""]];
 
 function HeroArt(){const Node=({c,children,Icon}:{c:string,children:string,Icon:typeof Bot})=><motion.div className={`node ${c}`} animate={{y:[0,-8,0]}} transition={{duration:4,repeat:Infinity,ease:"easeInOut",delay:c.length*.2}}><Icon/>{children}</motion.div>;return <motion.div className="orbit" initial={{opacity:0,scale:.94}} animate={{opacity:1,scale:1}} transition={{duration:.8,delay:.2}}><div className="core"><motion.div className="core-logo" animate={{y:[0,-6,0],scale:[1,1.025,1]}} transition={{duration:4,repeat:Infinity,ease:"easeInOut"}}><BrandLogo compact/></motion.div></div><Node c="n1" Icon={Bot}>AI Skills</Node><Node c="n2" Icon={Code2}>Build & Code</Node><Node c="n3" Icon={BriefcaseBusiness}>Career Ready</Node><Node c="n4" Icon={Cloud}>Cloud Native</Node><div className="stat"><strong>10×</strong><span>more career clarity</span></div></motion.div>}
 
