@@ -1,0 +1,2 @@
+import { Navbar } from "@/components/Navbar"; import { Footer } from "@/components/Footer";
+export default function Events(){return <><Navbar/><main className="page shell"><span className="eyebrow">Events & workshops</span><h1 className="display">Ideas become real when people get in the room.</h1><p className="copy">Upcoming workshops and events will be announced here. Follow Aegis Academy to be first to know.</p></main><Footer/></>}

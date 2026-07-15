@@ -1,0 +1,3 @@
+import { Navbar } from "@/components/Navbar"; import { Footer } from "@/components/Footer";
+const tracks=["School Students","College Students","Career Restart"];
+export default function Programs(){return <><Navbar/><main className="page shell"><span className="eyebrow">Programs</span><h1 className="display">Learning that translates into momentum.</h1><div className="cards">{tracks.map((x,i)=><article className="card" key={x}><h3>{x}</h3><p className="copy">A focused, practical program built for your next stage—designed to develop capability and career confidence.</p><a className="eyebrow" href="/enroll">Explore & enroll →</a></article>)}</div></main><Footer/></>}
