@@ -1,0 +1,13 @@
+# dependencies and Next.js output
+node_modules/
+.next/
+out/
+
+# local environment values (never commit)
+.env
+.env.local
+.env.*.local
+
+# local editor / OS files
+.DS_Store
+*.log

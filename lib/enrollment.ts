@@ -3,6 +3,7 @@ export type EnrollmentPayload = { name:string; phone:string; whatsapp:string; em
 export async function submitEnrollment(payload: EnrollmentPayload) {
   const endpoint = process.env.NEXT_PUBLIC_ENROLLMENT_ENDPOINT;
   if (!endpoint) return; // Local preview remains usable until the Sheets endpoint is configured.
-  const response = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
-  if (!response.ok) throw new Error("Unable to send enrolment");
+  // Google Apps Script web apps do not provide browser-readable CORS responses.
+  // A simple no-cors POST still reaches doPost(e) and writes to the connected Sheet.
+  await fetch(endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
 }
